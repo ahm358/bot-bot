@@ -1,12 +1,11 @@
+
 name: Devil Quant Paper Bot
 
 on:
   workflow_dispatch:
-  schedule:
-    - cron: "0 * * * *"
 
 permissions:
-  contents: write
+  contents: read
 
 jobs:
   paper-trading:
@@ -14,7 +13,7 @@ jobs:
     timeout-minutes: 350
 
     steps:
-      - name: Download repository
+      - name: Checkout repository
         uses: actions/checkout@v4
 
       - name: Setup Python
@@ -23,5 +22,4 @@ jobs:
           python-version: "3.11"
 
       - name: Run paper bot
-        run: |
-          python bot.py
+        run: python bot.py
